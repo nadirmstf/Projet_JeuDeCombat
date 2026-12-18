@@ -224,14 +224,15 @@ def monstre_attaque_equipe(monstre, equipe):
 
 
 def lancer_vague(joueur, equipe, monstre):
-	while est_entite_en_vie(monstre) and est_equipe_en_vie(equipe):
+	while est_equipe_en_vie(monstre) and est_equipe_en_vie(equipe):
 		# TODO: Affichage RICH
 		evenements = []
 
-		membres_en_vie = recuperer_membres_en_vie(equipe)
+		membres_en_vie_allié = recuperer_membres_en_vie(equipe)
+		membres_en_vie_monstre = recuperer_membres_en_vie(monstre)
 
-		evenements += equipe_attaque_monstre(membres_en_vie, monstre)
-		evenements += monstre_attaque_equipe(monstre, equipe)
+		evenements += equipe_attaque_monstre(membres_en_vie_allié, monstre)
+		evenements += monstre_attaque_equipe(membres_en_vie_monstre, equipe)
 
 		afficher_evenements(joueur, evenements)
 
